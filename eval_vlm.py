@@ -69,7 +69,7 @@ def main():
             st = time.time()
             generated_ids = model.generate(
                 inputs=inputs["input_ids"], attention_mask=inputs["attention_mask"],
-                max_new_tokens=args.max_new_tokens, do_sample=True, streamer=streamer,
+                max_new_tokens=args.max_new_tokens, do_sample=args.temperature != 0, streamer=streamer,
                 pad_token_id=tokenizer.pad_token_id, eos_token_id=tokenizer.eos_token_id,
                 top_p=args.top_p, temperature=args.temperature, pixel_values=pixel_values
             )
