@@ -79,13 +79,16 @@ class MiniMindVLM(MiniMindForCausalLM):
         marker, vf = self.config.image_ids[0], vision_tensors
         if vf.dim() == 3:
             vf = vf.unsqueeze(1)
+        tokens_per_image = vf.size(2)
+        if tokens_per_image == 0:
+            return h
         out = []
         for b in range(h.size(0)):
             hb, seq, k, i = h[b], tokens[b].tolist(), 0, 0
             while i < len(seq):
                 if seq[i] == marker:
                     start = i
-                    while i < len(seq) and seq[i] == marker:
+                    while i < len(seq) and i - start < tokens_per_image and seq[i] == marker:
                         i += 1
                     if k < vf.size(1):
                         hb = torch.cat((hb[:start], vf[b][k][:i - start], hb[i:]), dim=0)[:seqlen]
