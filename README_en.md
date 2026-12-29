@@ -152,12 +152,19 @@ Is the training process difficult? Now, let's explore the answers and feel the j
 
 ### 1' Environment setup
 
+Use a fresh Python 3.10 environment to keep dependencies from other projects out of the training environment.
+
 ```bash
-# Clone the repository
 git clone --depth 1 https://github.com/jingyaogong/minimind-v
-# Install dependencies
-pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+cd minimind-v
+python3.10 -m venv ../minimind-v-env
+source ../minimind-v-env/bin/activate
+python -m pip install --upgrade pip
+python -m pip install torch==2.6.0 torchvision==0.21.0 -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+python -m pip check
 ```
+
+For a specific CUDA build, first install the matching [PyTorch 2.6.0 and torchvision 0.21.0 wheels](https://pytorch.org/get-started/previous-versions/#v260) in the active environment. Run `python -m pip check` after installation to catch missing or incompatible dependencies before training.
 
 ### 2' Download resources
 
