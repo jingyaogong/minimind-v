@@ -150,12 +150,19 @@
 
 ### 1' 环境准备
 
+建议新建独立的 Python 3.10 虚拟环境，避免其他项目的依赖影响训练环境。
+
 ```bash
-# 克隆仓库代码
 git clone --depth 1 https://github.com/jingyaogong/minimind-v
-# 安装必要依赖
-pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+cd minimind-v
+python3.10 -m venv ../minimind-v-env
+source ../minimind-v-env/bin/activate
+python -m pip install --upgrade pip
+python -m pip install torch==2.6.0 torchvision==0.21.0 -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+python -m pip check
 ```
+
+如需指定 CUDA 版本，请先在激活的环境中按 [PyTorch 官方说明](https://pytorch.org/get-started/previous-versions/#v260) 安装对应的 torch 2.6.0 和 torchvision 0.21.0。全部依赖安装完成后，运行 `python -m pip check`，在训练前排查缺失的依赖或版本冲突。
 
 ### 2' 下载资源
 
